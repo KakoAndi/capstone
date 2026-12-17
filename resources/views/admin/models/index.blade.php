@@ -1,4 +1,4 @@
-<x-layouts.app title="Kelola model - Lookback Bank">
+<x-layouts.app title="Kelola model - VEKTORIS">
 <section class="mx-auto max-w-6xl px-5 py-10">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -23,17 +23,27 @@
             <tbody>
                 @forelse ($models as $m)
                     <tr class="border-t border-slate-100 transition-colors duration-200 hover:bg-mist">
-                        <td class="px-5 py-3 font-semibold">{{ $m->stock->ticker }}</td>
+                        <td class="px-5 py-3 font-semibold">
+                            <div class="flex items-center gap-2.5">
+                                @if ($m->stock->logoPath())
+                                    <span class="flex h-7 w-12 shrink-0 items-center justify-center rounded-md border border-slate-100 bg-white px-1">
+                                        <img src="{{ asset($m->stock->logoPath()) }}" alt="Logo {{ $m->stock->ticker }}" class="max-h-5 w-auto object-contain">
+                                    </span>
+                                @endif
+                                <span>{{ $m->stock->ticker }}</span>
+                            </div>
+                        </td>
                         <td class="px-5 py-3">{{ $m->lookback_window }} hari</td>
                         <td class="px-5 py-3 text-slate-600">{{ $m->file_path }} <span class="text-xs">(.{{ $m->file_format }})</span></td>
-                        <td class="px-5 py-3">{{ is_null($m->wfv_mape) ? '-' : number_format($m->wfv_mape, 3, ',', '.') }}</td>
-                        <td class="px-5 py-3">{{ $m->is_active ? 'Aktif' : 'Nonaktif' }}{{ $m->is_transfer ? ' (transfer)' : '' }}</td>
+                        @php($mape = $m->wfv_mape ?? $m->holdout_mape)
+                        <td class="px-5 py-3">{{ is_null($mape) ? '-' : number_format($mape, 3, ',', '.') }}</td>
+                        <td class="px-5 py-3">{{ $m->is_active ? 'Aktif' : 'Nonaktif' }}{{ $m->isGeneral() ? ' (general)' : ($m->is_transfer ? ' (transfer)' : '') }}</td>
                         <td class="flex justify-end gap-2 px-5 py-3">
-                            <a href="{{ route('admin.models.edit', $m) }}" class="rounded-lg px-3 py-1.5 font-medium text-harbor transition-all duration-200 hover:bg-white active:scale-95">Ubah</a>
+                            <a href="{{ route('admin.models.edit', $m) }}" class="rounded-lg px-3 py-1.5 font-medium text-harbor transition-all duration-200 hover:bg-white btn-fx">Ubah</a>
                             <form method="POST" action="{{ route('admin.models.destroy', $m) }}"
                                   x-data x-on:submit="if (! confirm('Hapus model ini beserta seluruh prediksinya?')) $event.preventDefault()">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="rounded-lg px-3 py-1.5 font-medium text-red-700 transition-all duration-200 hover:bg-red-50 active:scale-95">Hapus</button>
+                                <button type="submit" class="rounded-lg px-3 py-1.5 font-medium text-red-700 transition-all duration-200 hover:bg-red-50 btn-fx">Hapus</button>
                             </form>
                         </td>
                     </tr>

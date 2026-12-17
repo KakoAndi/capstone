@@ -1,4 +1,4 @@
-<x-layouts.app title="Watchlist - Lookback Bank">
+<x-layouts.app title="Watchlist - VEKTORIS">
 <section class="mx-auto max-w-6xl px-5 py-10">
     <h1 class="font-display text-3xl font-extrabold tracking-tight">Watchlist</h1>
     <p class="mt-2 max-w-prose text-slate-600">Saham yang Anda pantau. Klik kartu untuk membuka prediksinya.</p>
@@ -22,13 +22,18 @@
     <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         @forelse ($items as $item)
             <x-card>
+                @if ($item->stock->logoPath())
+                    <div class="mb-3 flex h-10 w-fit items-center rounded-lg border border-slate-100 bg-white px-2.5 py-1">
+                        <img src="{{ asset($item->stock->logoPath()) }}" alt="Logo {{ $item->stock->ticker }}" class="max-h-6 w-auto object-contain">
+                    </div>
+                @endif
                 <div class="font-display text-3xl font-extrabold tracking-tight transition-colors duration-300 group-hover:text-harbor">{{ $item->stock->ticker }}</div>
                 <div class="mt-1 text-sm text-slate-600">{{ $item->stock->name }}</div>
                 <div class="mt-5 flex items-center justify-between gap-2">
                     <x-button :href="route('dashboard', $item->stock->ticker)" class="!px-4 !py-2">Lihat prediksi</x-button>
                     <form method="POST" action="{{ route('watchlists.destroy', $item->stock_id) }}">
                         @csrf @method('DELETE')
-                        <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-red-50 hover:text-red-700 active:scale-95">Hapus</button>
+                        <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-red-50 hover:text-red-700 btn-fx">Hapus</button>
                     </form>
                 </div>
             </x-card>

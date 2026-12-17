@@ -1,0 +1,5 @@
+Segmen,Latih (obs ke-),Validasi/uji (obs ke-),Jumlah validasi/uji,Periode validasi/uji
+Fold 1,1 s.d. 599,600 s.d. 718,119,2024-05-07 s.d. 2024-10-29
+Fold 2,1 s.d. 718,719 s.d. 838,120,2024-10-30 s.d. 2025-05-08
+Fold 3,1 s.d. 838,839 s.d. 958,120,2025-05-09 s.d. 2025-11-05
+Final holdout,1 s.d. 958 (final training),959 s.d. 1198,240,2025-11-06 s.d. 2026-11-06

@@ -1,0 +1,7 @@
+﻿no,skenario,hasil_pengujian,status_saran,detail
+A-01,GET /health,HTTP 200; status=ok; db_exists=True; 12 ms,Sesuai,
+A-02,GET /predict BBCA lookback 42 horizon 5,HTTP 200; 5 proyeksi 2026-11-30 s.d. 2026-12-04; data terakhir 2026-11-27; hari kerja berurutan=True; harga 6000.25..6012.09; model_type=multivariate_return; 19610 ms,Sesuai,
+A-03,"Nilai batas horizon 1, 20, 21","h=1: HTTP 200, 1 proyeksi (3251 ms); h=20: HTTP 200, 20 proyeksi (87958 ms); h=21: HTTP 422 ({""detail"":[{""type"":""less_than_equal"",""loc"":[""query"",""horizon""],""msg"":""Input should be less than or equal to 20); /health sesudahnya: HTTP 200",Sesuai,
+A-04,Model tidak tersedia,"lookback 99: HTTP 404, JSON detail: {""detail"":""Tidak ada model aktif untuk BBCA lookback 99.""}; ticker ZZZZ: HTTP 404, JSON detail: {""detail"":""Tidak ada model aktif untuk ZZZZ lookback 42.""}; /health sesudahnya: HTTP 200",Sesuai,
+A-05,GET /evaluate BBCA lookback 42,HTTP 200; 239 baris holdout 2025-11-28 s.d. 2026-11-27; MAE=106.9092; RMSE=148.9996; MAPE=1.7451%; 4200 ms,Sesuai,Bandingkan metrik ini dengan nilai tersimpan (Tabel 3.1).
+A-06,GET /fetch-ohlcv symbol=BBCA,HTTP 200; symbol=BBCA.JK; company_name=PT Bank Central Asia Tbk; 10 baris (2026-11-30 s.d. 2026-12-11); 991 ms,Sesuai,

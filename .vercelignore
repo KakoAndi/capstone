@@ -1,0 +1,15 @@
+/vendor
+/node_modules
+/database/database.sqlite
+/storage/*.key
+/storage/logs/*
+/tests
+/ml_services
+/app/hasil_prediksi_saham
+/hasil_capstone
+/*.csv
+/*.py
+/phpunit.whitebox.xml
+.env
+.env.*
+!.env.example

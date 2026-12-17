@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #0F2A43; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #051336; }
         h1 { font-size: 16px; margin-bottom: 4px; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: right; }
         th:first-child, td:first-child { text-align: left; }
-        th { background: #EAF1F6; }
+        th { background: #EEF4FA; }
     </style>
 </head>
 <body>

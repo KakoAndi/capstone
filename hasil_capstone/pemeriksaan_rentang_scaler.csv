@@ -1,0 +1,17 @@
+Ticker,Segmen,Pct_di_luar_rentang_latih
+BBCA,fold1,59.66386554621849
+BBCA,fold2,0.0
+BBCA,fold3,0.0
+BBRI,fold1,0.0
+BBRI,fold2,0.8333333333333334
+BBRI,fold3,0.0
+BBNI,fold1,0.0
+BBNI,fold2,0.0
+BBNI,fold3,0.0
+BMRI,fold1,7.563025210084033
+BMRI,fold2,0.0
+BMRI,fold3,0.0
+BBCA,holdout,22.916666666666664
+BBRI,holdout,14.583333333333334
+BBNI,holdout,0.0
+BMRI,holdout,0.0

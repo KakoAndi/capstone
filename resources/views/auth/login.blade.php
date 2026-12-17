@@ -1,4 +1,4 @@
-<x-layouts.app title="Masuk - Lookback Bank">
+<x-layouts.app title="Masuk - VEKTORIS">
 <section class="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-5 py-16">
     <h1 class="font-display text-3xl font-extrabold tracking-tight">Masuk</h1>
     <p class="mt-2 text-slate-600">Masuk untuk melihat prediksi, membandingkan lookback window, dan mengelola watchlist.</p>

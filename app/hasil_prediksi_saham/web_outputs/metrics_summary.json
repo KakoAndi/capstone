@@ -1,0 +1,331 @@
+{
+  "generated_at": "2026-12-03T12:30:08",
+  "model_name": "Multivariate BiLSTM (target log-return t+1)",
+  "description": "Prediksi one-step-ahead harga penutupan saham perbankan; harga = Close kemarin x exp(alpha x prediksi log-return BiLSTM).",
+  "features": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume_Log",
+    "Log_Return",
+    "HL_Spread",
+    "OC_Change",
+    "SMA_5_Ratio",
+    "SMA_20_Ratio",
+    "RSI_14",
+    "Volume_Change"
+  ],
+  "lookbacks_tested": [
+    21,
+    42,
+    63,
+    126
+  ],
+  "ensemble_seeds": [
+    42,
+    52,
+    62
+  ],
+  "evaluation": {
+    "split": "80% development (3 fold expanding-window) / 20% final holdout, kronologis",
+    "metric_scope": "harga Rupiah hasil rekonstruksi pada final holdout",
+    "baseline": "Naive forecast (harga hari ini = harga kemarin)",
+    "directional_accuracy_note": "dihitung pada hari dengan perubahan harga != 0"
+  },
+  "average": {
+    "lstm_MAPE_pct": 1.578,
+    "lstm_Accuracy_pct": 98.422,
+    "lstm_Directional_Accuracy_pct": 53.37,
+    "lstm_R2": 0.9231,
+    "lstm_raw_MAPE_pct": 1.578,
+    "naive_MAPE_pct": 1.5824,
+    "naive_Accuracy_pct": 98.4176
+  },
+  "tickers": [
+    {
+      "ticker": "BBCA",
+      "lookback": 42,
+      "holdout_start": "2025-11-06",
+      "holdout_end": "2026-11-06",
+      "n_test_days": 240,
+      "lstm": {
+        "MAE_Rp": 106.63,
+        "RMSE_Rp": 148.36,
+        "MAPE_pct": 1.7082,
+        "Accuracy_pct": 98.2918,
+        "R2": 0.9663,
+        "R2_Return": -0.003,
+        "Directional_Accuracy_pct": 49.33
+      },
+      "lstm_raw": {
+        "MAE_Rp": 106.63,
+        "RMSE_Rp": 148.36,
+        "MAPE_pct": 1.7082,
+        "Accuracy_pct": 98.2918,
+        "R2": 0.9663,
+        "R2_Return": -0.003,
+        "Directional_Accuracy_pct": 49.33
+      },
+      "naive": {
+        "MAE_Rp": 106.34,
+        "RMSE_Rp": 148.5,
+        "MAPE_pct": 1.7021,
+        "Accuracy_pct": 98.2979,
+        "R2": 0.9662,
+        "R2_Return": -0.0059,
+        "Directional_Accuracy_pct": null
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "method": "bobot log-return BiLSTM dipilih dari prediksi out-of-sample walk-forward (minimasi MAPE)"
+      },
+      "momentum_directional_accuracy_pct": 43.5,
+      "improvement_vs_naive_pct": {
+        "MAE": -0.2722,
+        "RMSE": 0.0918,
+        "MAPE": -0.3608
+      },
+      "improvement_vs_old_lstm_pct": {
+        "MAPE": 37.5019,
+        "RMSE": 37.2232
+      },
+      "diebold_mariano_vs_naive": {
+        "statistic": -0.165,
+        "p_value": 0.8691,
+        "lstm_significantly_better": false
+      },
+      "last_actual": {
+        "date": "2026-11-06",
+        "close": 5200.0
+      },
+      "next_day_forecast": {
+        "date_estimate": "2026-11-09",
+        "predicted_log_return_raw": 0.001313,
+        "predicted_log_return": 0.001313,
+        "predicted_close": 5206.83,
+        "predicted_change_pct": 0.1314,
+        "direction": "naik"
+      },
+      "files": {
+        "predictions_json": "predictions_BBCA.json",
+        "predictions_csv": "predictions_BBCA.csv",
+        "model": "model_BBCA.keras",
+        "scaler": "scaler_BBCA.pkl"
+      }
+    },
+    {
+      "ticker": "BBRI",
+      "lookback": 42,
+      "holdout_start": "2025-11-06",
+      "holdout_end": "2026-11-06",
+      "n_test_days": 240,
+      "lstm": {
+        "MAE_Rp": 48.03,
+        "RMSE_Rp": 69.12,
+        "MAPE_pct": 1.5459,
+        "Accuracy_pct": 98.4541,
+        "R2": 0.9349,
+        "R2_Return": 0.0004,
+        "Directional_Accuracy_pct": 52.4
+      },
+      "lstm_raw": {
+        "MAE_Rp": 48.03,
+        "RMSE_Rp": 69.12,
+        "MAPE_pct": 1.5459,
+        "Accuracy_pct": 98.4541,
+        "R2": 0.9349,
+        "R2_Return": 0.0004,
+        "Directional_Accuracy_pct": 52.4
+      },
+      "naive": {
+        "MAE_Rp": 48.11,
+        "RMSE_Rp": 69.13,
+        "MAPE_pct": 1.5482,
+        "Accuracy_pct": 98.4518,
+        "R2": 0.9349,
+        "R2_Return": -0.0021,
+        "Directional_Accuracy_pct": null
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "method": "bobot log-return BiLSTM dipilih dari prediksi out-of-sample walk-forward (minimasi MAPE)"
+      },
+      "momentum_directional_accuracy_pct": 47.16,
+      "improvement_vs_naive_pct": {
+        "MAE": 0.1525,
+        "RMSE": 0.0197,
+        "MAPE": 0.1445
+      },
+      "improvement_vs_old_lstm_pct": {
+        "MAPE": 26.4257,
+        "RMSE": 25.0055
+      },
+      "diebold_mariano_vs_naive": {
+        "statistic": -0.0432,
+        "p_value": 0.9656,
+        "lstm_significantly_better": false
+      },
+      "last_actual": {
+        "date": "2026-11-06",
+        "close": 2810.0
+      },
+      "next_day_forecast": {
+        "date_estimate": "2026-11-09",
+        "predicted_log_return_raw": 0.001323,
+        "predicted_log_return": 0.001323,
+        "predicted_close": 2813.72,
+        "predicted_change_pct": 0.1324,
+        "direction": "naik"
+      },
+      "files": {
+        "predictions_json": "predictions_BBRI.json",
+        "predictions_csv": "predictions_BBRI.csv",
+        "model": "model_BBRI.keras",
+        "scaler": "scaler_BBRI.pkl"
+      }
+    },
+    {
+      "ticker": "BBNI",
+      "lookback": 126,
+      "holdout_start": "2025-11-06",
+      "holdout_end": "2026-11-06",
+      "n_test_days": 240,
+      "lstm": {
+        "MAE_Rp": 55.74,
+        "RMSE_Rp": 79.68,
+        "MAPE_pct": 1.5322,
+        "Accuracy_pct": 98.4678,
+        "R2": 0.9244,
+        "R2_Return": 0.0124,
+        "Directional_Accuracy_pct": 56.19
+      },
+      "lstm_raw": {
+        "MAE_Rp": 55.74,
+        "RMSE_Rp": 79.68,
+        "MAPE_pct": 1.5322,
+        "Accuracy_pct": 98.4678,
+        "R2": 0.9244,
+        "R2_Return": 0.0124,
+        "Directional_Accuracy_pct": 56.19
+      },
+      "naive": {
+        "MAE_Rp": 56.22,
+        "RMSE_Rp": 80.2,
+        "MAPE_pct": 1.5456,
+        "Accuracy_pct": 98.4544,
+        "R2": 0.9234,
+        "R2_Return": -0.0012,
+        "Directional_Accuracy_pct": null
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "method": "bobot log-return BiLSTM dipilih dari prediksi out-of-sample walk-forward (minimasi MAPE)"
+      },
+      "momentum_directional_accuracy_pct": 48.23,
+      "improvement_vs_naive_pct": {
+        "MAE": 0.8614,
+        "RMSE": 0.6483,
+        "MAPE": 0.8719
+      },
+      "improvement_vs_old_lstm_pct": {
+        "MAPE": 32.5836,
+        "RMSE": 30.9275
+      },
+      "diebold_mariano_vs_naive": {
+        "statistic": -1.6949,
+        "p_value": 0.0914,
+        "lstm_significantly_better": false
+      },
+      "last_actual": {
+        "date": "2026-11-06",
+        "close": 3400.0
+      },
+      "next_day_forecast": {
+        "date_estimate": "2026-11-09",
+        "predicted_log_return_raw": 0.00136,
+        "predicted_log_return": 0.00136,
+        "predicted_close": 3404.63,
+        "predicted_change_pct": 0.1361,
+        "direction": "naik"
+      },
+      "files": {
+        "predictions_json": "predictions_BBNI.json",
+        "predictions_csv": "predictions_BBNI.csv",
+        "model": "model_BBNI.keras",
+        "scaler": "scaler_BBNI.pkl"
+      }
+    },
+    {
+      "ticker": "BMRI",
+      "lookback": 42,
+      "holdout_start": "2025-11-06",
+      "holdout_end": "2026-11-06",
+      "n_test_days": 240,
+      "lstm": {
+        "MAE_Rp": 63.55,
+        "RMSE_Rp": 91.66,
+        "MAPE_pct": 1.5258,
+        "Accuracy_pct": 98.4742,
+        "R2": 0.8668,
+        "R2_Return": 0.0186,
+        "Directional_Accuracy_pct": 55.56
+      },
+      "lstm_raw": {
+        "MAE_Rp": 63.55,
+        "RMSE_Rp": 91.66,
+        "MAPE_pct": 1.5258,
+        "Accuracy_pct": 98.4742,
+        "R2": 0.8668,
+        "R2_Return": 0.0186,
+        "Directional_Accuracy_pct": 55.56
+      },
+      "naive": {
+        "MAE_Rp": 63.94,
+        "RMSE_Rp": 92.5,
+        "MAPE_pct": 1.5336,
+        "Accuracy_pct": 98.4664,
+        "R2": 0.8644,
+        "R2_Return": -0.0006,
+        "Directional_Accuracy_pct": null
+      },
+      "calibration": {
+        "alpha": 1.0,
+        "method": "bobot log-return BiLSTM dipilih dari prediksi out-of-sample walk-forward (minimasi MAPE)"
+      },
+      "momentum_directional_accuracy_pct": 45.78,
+      "improvement_vs_naive_pct": {
+        "MAE": 0.6073,
+        "RMSE": 0.9057,
+        "MAPE": 0.5112
+      },
+      "improvement_vs_old_lstm_pct": {
+        "MAPE": 39.7618,
+        "RMSE": 34.426
+      },
+      "diebold_mariano_vs_naive": {
+        "statistic": -1.2915,
+        "p_value": 0.1978,
+        "lstm_significantly_better": false
+      },
+      "last_actual": {
+        "date": "2026-11-06",
+        "close": 3700.0
+      },
+      "next_day_forecast": {
+        "date_estimate": "2026-11-09",
+        "predicted_log_return_raw": 0.000332,
+        "predicted_log_return": 0.000332,
+        "predicted_close": 3701.23,
+        "predicted_change_pct": 0.0332,
+        "direction": "naik"
+      },
+      "files": {
+        "predictions_json": "predictions_BMRI.json",
+        "predictions_csv": "predictions_BMRI.csv",
+        "model": "model_BMRI.keras",
+        "scaler": "scaler_BMRI.pkl"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-<x-layouts.app title="Daftar - Lookback Bank">
+<x-layouts.app title="Daftar - VEKTORIS">
 <section class="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-5 py-16">
     <h1 class="font-display text-3xl font-extrabold tracking-tight">Buat akun</h1>
     <p class="mt-2 text-slate-600">Setelah mendaftar, kode verifikasi 6 digit akan dikirim ke email Anda.</p>

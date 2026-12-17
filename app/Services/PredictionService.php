@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\PreTrainedModel;
+use App\Models\Prediction;
 use App\Models\Stock;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
@@ -21,6 +24,9 @@ use Throwable;
  */
 class PredictionService
 {
+    /** Memo per-request agar kegagalan/null tidak memicu panggilan HTTP ganda dalam 1 siklus Livewire. */
+    private static array $forecastMemo = [];
+
     /** timestamp milidetik UTC untuk 'YYYY-MM-DD' (sumbu datetime ApexCharts). */
     private function ms(string $date): int
     {
@@ -42,17 +48,16 @@ class PredictionService
 
         $ms = fn ($row) => $this->ms($row->date->format('Y-m-d'));
 
-        $actual = $rows->whereNotNull('actual_price')
-            ->map(fn ($r) => [$ms($r), (float) $r->actual_price])->values()->all();
-
-        $lastDate = $rows->isNotEmpty() ? $rows->last()->date->format('Y-m-d') : null;
-        $newer = $stock->prices()->orderBy('date')
-            ->when($lastDate, fn ($q) => $q->where('date', '>', $lastDate))
-            ->get(['date', 'close'])
-            ->map(fn ($p) => [$this->ms($p->date->format('Y-m-d')), (float) $p->close])->all();
+        if ($stock->prices()->exists()) {
+            $actual = $stock->prices()->orderBy('date')->get(['date', 'close'])
+                ->map(fn ($p) => [$this->ms($p->date->format('Y-m-d')), (float) $p->close])->all();
+        } else {
+            $actual = $rows->whereNotNull('actual_price')
+                ->map(fn ($r) => [$ms($r), (float) $r->actual_price])->values()->all();
+        }
 
         return [
-            'actual'       => array_merge($actual, $newer),
+            'actual'       => $actual,
             'predicted'    => $rows->map(fn ($r) => [$ms($r), (float) $r->predicted_price])->values()->all(),
             'holdoutStart' => ($first = $rows->firstWhere('phase', 'holdout')) ? $ms($first) : null,
         ];
@@ -63,17 +68,30 @@ class PredictionService
     {
         $key = "lstm:forecast:{$stock->ticker}:{$lookback}:{$horizon}";
 
+        if (array_key_exists($key, self::$forecastMemo)) {
+            return self::$forecastMemo[$key];
+        }
+
         if ($hit = Cache::get($key)) {
-            return $hit;
+            return self::$forecastMemo[$key] = $hit;
+        }
+
+        $downKey = "{$key}:down";
+        if (Cache::has($downKey)) {
+            return self::$forecastMemo[$key] = null;
         }
 
         try {
             $response = Http::baseUrl(config('services.lstm.url'))
-                ->timeout(20)->acceptJson()
+                ->connectTimeout(3)
+                ->timeout(35)
+                ->acceptJson()
                 ->get('/predict', ['ticker' => $stock->ticker, 'lookback' => $lookback, 'horizon' => $horizon]);
 
             if (! $response->successful()) {
-                return null;
+                Cache::put($downKey, true, now()->addSeconds(15));
+
+                return self::$forecastMemo[$key] = null;
             }
 
             $data = $response->json();
@@ -84,9 +102,11 @@ class PredictionService
 
             Cache::put($key, $data, now()->addMinutes(10)); // hanya hasil sukses yang di-cache
 
-            return $data;
+            return self::$forecastMemo[$key] = $data;
         } catch (Throwable) {
-            return null; // layanan Python mati: dashboard tetap jalan dari data DB
+            Cache::put($downKey, true, now()->addSeconds(15));
+
+            return self::$forecastMemo[$key] = null; // layanan Python mati: dashboard tetap jalan dari data DB
         }
     }
 
@@ -108,7 +128,10 @@ class PredictionService
     {
         foreach (\App\Models\PreTrainedModel::LOOKBACKS as $lb) {
             foreach (range(1, 20) as $h) {
-                Cache::forget("lstm:forecast:{$stock->ticker}:{$lb}:{$h}");
+                $key = "lstm:forecast:{$stock->ticker}:{$lb}:{$h}";
+                unset(self::$forecastMemo[$key]);
+                Cache::forget($key);
+                Cache::forget("{$key}:down");
             }
         }
     }
@@ -143,5 +166,79 @@ class PredictionService
             $this->ms($r->date->format('Y-m-d')),
             ($c = (float) $r->actual_price), $c, $c, $c, 0,
         ])->all()];
+    }
+
+    /**
+     * Hitung ulang prediksi holdout (20% terakhir) dari layanan Python lalu simpan ke tabel predictions.
+     * Mengisi metrik holdout pada model bila masih kosong. Mengembalikan jumlah baris tersimpan (0 jika gagal).
+     */
+    public function syncHoldoutPredictions(PreTrainedModel $model, bool $forceMetrics = false): int
+    {
+        $model->loadMissing('stock');
+
+        try {
+            $response = Http::baseUrl(config('services.lstm.url'))
+                ->timeout(30)->acceptJson()
+                ->get('/evaluate', [
+                    'ticker'   => $model->stock->ticker,
+                    'lookback' => $model->lookback_window,
+                ]);
+
+            if (! $response->successful()) {
+                return 0;
+            }
+
+            $rows = $response->json('predictions', []);
+            if (! is_array($rows) || empty($rows)) {
+                return 0;
+            }
+
+            $now = now();
+            $records = [];
+            foreach ($rows as $row) {
+                $actual = (float) $row['actual_price'];
+                $predicted = (float) $row['predicted_price'];
+                $absError = abs($actual - $predicted);
+                $pctError = $actual > 0 ? ($absError / $actual) * 100 : null;
+
+                $records[] = [
+                    'pre_trained_model_id' => $model->id,
+                    'stock_id'             => $model->stock_id,
+                    'date'                 => $row['date'],
+                    'phase'                => 'holdout',
+                    'fold'                 => null,
+                    'actual_price'         => round($actual, 2),
+                    'predicted_price'      => round($predicted, 2),
+                    'abs_error'            => round($absError, 4),
+                    'pct_error'            => $pctError !== null ? round($pctError, 4) : null,
+                    'created_at'           => $now,
+                    'updated_at'           => $now,
+                ];
+            }
+
+            DB::transaction(function () use ($model, $records) {
+                $model->predictions()->delete();
+                foreach (array_chunk($records, 200) as $chunk) {
+                    Prediction::insert($chunk);
+                }
+            });
+
+            $metrics = $response->json('metrics', []);
+            if (is_array($metrics) && ! empty($metrics)) {
+                $update = [];
+                foreach (['mae' => 'holdout_mae', 'rmse' => 'holdout_rmse', 'mape' => 'holdout_mape'] as $src => $col) {
+                    if (($forceMetrics || $model->{$col} === null) && isset($metrics[$src])) {
+                        $update[$col] = $metrics[$src];
+                    }
+                }
+                if ($update !== []) {
+                    $model->update($update);
+                }
+            }
+
+            return count($records);
+        } catch (Throwable) {
+            return 0;
+        }
     }
 }

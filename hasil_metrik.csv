@@ -1,0 +1,5 @@
+﻿emiten,lookback,n_holdout,mae_tersimpan,mae_hitung_ulang,rmse_tersimpan,rmse_hitung_ulang,mape_tersimpan,mape_hitung_ulang,selisih_mae,selisih_rmse,selisih_mape,status_saran
+BBCA,42,240,106.6281,106.6284,148.3595,148.3599,1.7082,1.7082,0.0003,0.0004,0.0,Sesuai
+BBRI,42,240,48.0342,48.0345,69.1214,69.1214,1.5459,1.546,0.0003,0.0,0.0001,Sesuai
+BMRI,42,240,63.548,63.5479,91.6615,91.6613,1.5258,1.5258,-0.0001,-0.0002,-0.0,Sesuai
+BBNI,126,240,55.7394,55.7397,79.6816,79.6819,1.5322,1.5322,0.0003,0.0003,-0.0,Sesuai

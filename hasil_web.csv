@@ -1,0 +1,6 @@
+﻿no,skenario,hasil_pengujian,status_saran,detail
+W-04a,Tamu (belum login) membuka /admin/models,HTTP 302 Location=http://127.0.0.1:8000/login,Sesuai,
+W-04,Otorisasi rute admin sebagai visitor,/admin/models -> HTTP 403; /admin/datasets -> HTTP 403 (harapan 403),Sesuai,
+W-04,Otorisasi rute admin sebagai admin,/admin/models -> HTTP 200; /admin/datasets -> HTTP 200 (harapan 200),Sesuai,
+W-08,Ekspor CSV,"CSV HTTP 200 (11782 byte); BOM UTF-8=True; 3 baris awal diawali '#'=True; pandas read_csv(comment='#') berhasil: 240 baris, kolom ['tanggal', 'fase', 'fold']...",Sesuai,
+W-08,Ekspor PDF,HTTP 200; ukuran 910672 byte; awal berkas b'%PDF-',Sesuai,

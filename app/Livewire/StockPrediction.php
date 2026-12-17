@@ -92,12 +92,16 @@ class StockPrediction extends Component
         return Stock::where('ticker', $this->ticker)->firstOrFail();
     }
 
-    /** Emiten yang punya data aktif (harga OHLCV atau model aktif): emiten baru dari Admin otomatis muncul. */
+    /** Emiten yang punya data aktif (harga OHLCV atau model aktif): dibatasi hanya 4 emiten bank inti. */
+    private const BANK_TICKERS = ['BBCA', 'BBNI', 'BBRI', 'BMRI'];
+
     #[Computed]
     public function stocks()
     {
-        return Stock::where(fn ($q) => $q->has('prices')
+        return Stock::whereIn('ticker', self::BANK_TICKERS)
+            ->where(fn ($q) => $q->has('prices')
                 ->orWhereHas('models', fn ($m) => $m->where('is_active', true)))
+            ->with(['models' => fn ($m) => $m->where('is_active', true)->orderBy('wfv_mape')])
             ->orderBy('ticker')->get();
     }
 

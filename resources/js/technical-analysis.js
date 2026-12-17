@@ -2,10 +2,10 @@
 // Baris masukan: [t_ms, open, high, low, close, volume]
 import ApexCharts from 'apexcharts';
 
-const UP = '#15803D';
-const DOWN = '#B91C1C';
+const UP = '#00C853';
+const DOWN = '#DC2626';
 const FONT = 'IBM Plex Sans, sans-serif';
-const SMA_COLORS = { 7: '#F2A93B', 14: '#0E7C86', 20: '#7C3AED', 50: '#64748B' };
+const SMA_COLORS = { 7: '#F2A93B', 14: '#0066CC', 20: '#7C3AED', 50: '#051336' };
 const idr = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
 
 /** Simple Moving Average; nilai null sampai tersedia n data. */

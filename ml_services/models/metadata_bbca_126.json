@@ -1,0 +1,30 @@
+{
+  "ticker": "BBCA",
+  "lookback": 126,
+  "features": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "Log_Return",
+    "HL_Spread",
+    "OC_Change",
+    "SMA_5_Ratio",
+    "SMA_20_Ratio",
+    "RSI_14",
+    "Volume_Change"
+  ],
+  "target": "next_day_Log_Return",
+  "target_reconstruction": "Predicted_Close_t = Actual_Close_(t-1) * exp(Predicted_Log_Return_t)",
+  "training_fraction": 0.8,
+  "training_rows_after_feature_engineering": 943,
+  "holdout_rows": 236,
+  "training_start_date": "2021-12-07",
+  "training_end_date": "2025-11-11",
+  "holdout_start_date": "2025-11-12",
+  "holdout_end_date": "2026-11-06",
+  "final_best_epoch_from_inner_validation": 2,
+  "model_file": "web_outputs/models/model_BBCA.keras",
+  "scaler_file": "web_outputs/scalers/scaler_BBCA.pkl"
+}

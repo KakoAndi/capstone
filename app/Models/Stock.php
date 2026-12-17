@@ -15,4 +15,15 @@ class Stock extends Model
     public function predictions(): HasMany { return $this->hasMany(Prediction::class); }
     public function watchlists(): HasMany  { return $this->hasMany(Watchlist::class); }
     public function prices(): HasMany      { return $this->hasMany(StockPrice::class); }
+
+    public function logoPath(): ?string
+    {
+        return match (strtoupper($this->ticker)) {
+            'BBCA' => 'images/banks/bbca.png',
+            'BBRI' => 'images/banks/bbri.png',
+            'BMRI' => 'images/banks/bmri.png',
+            'BBNI' => 'images/banks/bbni.png',
+            default => null,
+        };
+    }
 }

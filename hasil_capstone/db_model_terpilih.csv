@@ -1,0 +1,5 @@
+kode,lookback,file_model,file_scaler,mape_validasi
+BBCA,126,model_bbca_126.keras,scaler_bbca_126.joblib,2.144116677499106
+BBRI,21,model_bbri_21.keras,scaler_bbri_21.joblib,2.734044867434546
+BBNI,126,model_bbni_126.keras,scaler_bbni_126.joblib,2.9810839081667098
+BMRI,126,model_bmri_126.keras,scaler_bmri_126.joblib,3.1770712519641955

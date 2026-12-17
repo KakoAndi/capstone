@@ -1,0 +1,18 @@
+{
+  "ticker": "BBCA",
+  "lookback": 126,
+  "seed": 42,
+  "input_feature": "Close",
+  "training_rows": 958,
+  "training_start": "2021-11-10",
+  "training_end": "2025-11-05",
+  "holdout_rows": 240,
+  "holdout_start": "2025-11-06",
+  "holdout_end": "2026-11-06",
+  "scaler_data_min": 6067.248046875,
+  "scaler_data_max": 9989.7958984375,
+  "selection_criterion": "MAPE rata-rata validasi, toleransi tie-break 0.05 poin, lookback terpendek",
+  "model_file": "model_bbca_126.keras",
+  "scaler_file": "scaler_bbca_126.joblib",
+  "tensorflow": "2.21.0"
+}

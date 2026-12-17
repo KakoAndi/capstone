@@ -7,3 +7,5 @@ pandas
 joblib
 scikit-learn
 tensorflow>=2.16   # file .keras memerlukan Keras 3
+psycopg[binary]>=3.1  # koneksi PostgreSQL (Supabase) saat hosting cloud
+yfinance            # tarik OHLCV dari Yahoo Finance (halaman admin /admin/datasets)

@@ -33,9 +33,11 @@ class ExportController extends Controller
         return response()->streamDownload(function () use ($stock, $model, $lookback, $rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM supaya Excel membaca UTF-8
-            fputcsv($out, ["# saham={$stock->ticker}", "lookback={$lookback}"]);
-            fputcsv($out, ['# wfv_mae', $model->wfv_mae, 'wfv_rmse', $model->wfv_rmse, 'wfv_mape_persen', $model->wfv_mape]);
-            fputcsv($out, ['# holdout_mae', $model->holdout_mae, 'holdout_rmse', $model->holdout_rmse, 'holdout_mape_persen', $model->holdout_mape]);
+            // Baris komentar ditulis apa adanya (bukan fputcsv): fputcsv memberi tanda kutip pada sel yang
+            // mengandung spasi sehingga baris tidak lagi diawali '#', dan pandas comment='#' gagal membacanya.
+            fwrite($out, "# saham={$stock->ticker},lookback={$lookback}\n");
+            fwrite($out, "# wfv_mae={$model->wfv_mae},wfv_rmse={$model->wfv_rmse},wfv_mape_persen={$model->wfv_mape}\n");
+            fwrite($out, "# holdout_mae={$model->holdout_mae},holdout_rmse={$model->holdout_rmse},holdout_mape_persen={$model->holdout_mape}\n");
             fputcsv($out, ['tanggal', 'fase', 'fold', 'harga_aktual', 'harga_prediksi', 'abs_error', 'pct_error']);
             foreach ($rows as $r) {
                 fputcsv($out, [$r->date->toDateString(), $r->phase, $r->fold, $r->actual_price, $r->predicted_price, $r->abs_error, $r->pct_error]);

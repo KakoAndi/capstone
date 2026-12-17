@@ -4,11 +4,12 @@
 @theme {
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #0F2A43;     /* biru tinta: teks utama, harga aktual */
-  --color-harbor: #0E7C86;  /* teal: aksi utama, border hover */
-  --color-signal: #F2A93B;  /* amber: garis prediksi */
-  --color-mist: #EAF1F6;    /* latar section */
-  --color-paper: #F7F9FB;   /* latar halaman */
+  --color-ink: #051336;     /* dark navy VEKTORIS: teks utama, harga aktual */
+  --color-harbor: #0066CC;  /* biru elektrik VEKTORIS: aksi utama, border hover */
+  --color-growth: #00E676;  /* hijau cerah VEKTORIS: indikator kenaikan harga/prediksi positif */
+  --color-signal: #F2A93B;  /* amber: garis prediksi / catatan */
+  --color-mist: #EEF4FA;    /* latar section biru sangat muda */
+  --color-paper: #F8FAFC;   /* latar halaman bersih */
 }
 
 [x-cloak] { display: none !important; }
@@ -32,4 +33,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton::after { animation: none; }
+}
+
+/* Smooth scrolling untuk seluruh halaman (anchor #tentang, #saham, #fitur, dst.) */
+html { scroll-behavior: smooth; }
+
+/* Micro-interaction tombol: terangkat saat hover, tertekan saat diklik.
+   Dipakai di semua tombol, pill, toggle, dan tautan bergaya tombol. */
+.btn-fx {
+  @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.97];
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-fx { @apply transition-none hover:translate-y-0 active:scale-100; }
 }

@@ -1,0 +1,44 @@
+{
+  "ticker": "BBCA",
+  "lookback": 42,
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "epochs_per_seed": [
+    13,
+    13,
+    13
+  ],
+  "features": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume_Log",
+    "Log_Return",
+    "HL_Spread",
+    "OC_Change",
+    "SMA_5_Ratio",
+    "SMA_20_Ratio",
+    "RSI_14",
+    "Volume_Change"
+  ],
+  "target": "log_return_t+1 (distandarkan dengan y_scaler)",
+  "return_shrinkage_alpha": 1.0,
+  "price_reconstruction": "Predicted_Close_t = Actual_Close_(t-1) * exp(alpha * Predicted_Log_Return_t)",
+  "architecture": "Bidirectional(LSTM 64, return_sequences) -> Dropout 0.2 -> LSTM 32 -> Dense 16 relu -> Dense 1",
+  "loss": "huber",
+  "optimizer": "Adam(lr=0.001)",
+  "training_start": "2021-12-07",
+  "training_end": "2025-11-05",
+  "scaler_fit_end": "2025-04-15",
+  "n_fit_samples": 762,
+  "n_inner_validation_samples": 135,
+  "holdout_start": "2025-11-06",
+  "holdout_end": "2026-11-06",
+  "holdout_days": 240,
+  "model_file": "model_BBCA.keras",
+  "scaler_file": "scaler_BBCA.pkl"
+}

@@ -1,0 +1,2 @@
+﻿no,skenario,hasil_pengujian,status_saran,detail
+A-07,Muat ulang model tanpa restart Uvicorn,"Sebelum [6000.25, 6001.93, 6004.42]; setelah berkas diganti [6002.78, 6004.42, 6004.68] (berubah tanpa restart); setelah dipulihkan [6000.25, 6001.93, 6004.42] (sama dengan awal)",Sesuai,
